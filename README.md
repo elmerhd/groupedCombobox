@@ -1,8 +1,12 @@
 # Salesforce LWC Grouped Combobox
-<img width="882" height="386" alt="msedge_3I2KKOhNDa" src="https://github.com/user-attachments/assets/f8db1dba-53c7-4e4b-aa77-04a61286f1f0" />
+
+
 A reusable **single-select grouped combobox** built with Salesforce Lightning Web Components (LWC) and Salesforce Lightning Design System (SLDS) classes. Display choices under non-selectable group headings while retaining a single selected value.
 
 This README describes the `groupedCombobox.html` and `groupedCombobox.js` implementation shown in this project. The phone selector below is a demonstration of how to consume the component, not a feature built into the combobox itself.
+
+
+<img width="882" height="386" alt="msedge_3I2KKOhNDa" src="https://github.com/user-attachments/assets/f8db1dba-53c7-4e4b-aa77-04a61286f1f0" />
 
 ## Features
 
