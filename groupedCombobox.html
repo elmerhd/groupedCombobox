@@ -1,0 +1,57 @@
+<template>
+    <div class="combobox-wrapper">
+        <label class="slds-form-element__label" lwc:if={label}>
+            <abbr class="slds-required" lwc:if={required} title="required">*</abbr>
+            {label}
+        </label>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div class={comboboxClass}>
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <div
+                            role="combobox"
+                            tabindex="0"
+                            class="slds-input_faux slds-combobox__input"
+                            aria-haspopup="listbox"
+                            aria-controls="grouped-listbox"
+                            aria-expanded={ariaExpanded}
+                            onclick={toggleDropdown}>
+                            <span class="slds-truncate slds-text-color_default">{displayText}</span>
+                        </div>
+                        <span class="slds-icon_container slds-input__icon slds-input__icon_right">
+                            <lightning-icon icon-name="utility:down" size="x-small" alternative-text="Open"></lightning-icon>
+                        </span>
+                    </div>
+                    <div id="grouped-listbox" class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" tabindex="0">
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template lwc:if={isEmpty}>
+                                <li role="presentation" class="slds-listbox__item">
+                                    <span class="slds-p-around_small slds-text-color_weak">No call outcomes available for this category.</span>
+                                </li>
+                            </template>
+                            <template for:each={displayGroups} for:item="group">
+                                <li key={group.groupName} role="presentation" class="slds-listbox__item bg_color-gray">
+                                    <span class="slds-p-horizontal_small slds-p-top_x-small slds-text-title_caps slds-text-color_weak">{group.groupName}</span>
+                                </li>
+                                <template for:each={group.values} for:item="item">
+                                    <li key={item.value} role="presentation" class="slds-listbox__item">
+                                        <div
+                                            role="option"
+                                            class={item.optionClass}
+                                            aria-selected={item.ariaSelected}
+                                            data-value={item.value}
+                                            onclick={handleOptionClick}>
+                                            <span class="slds-media__body">
+                                                <span class="slds-truncate" title={item.label}>{item.label}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

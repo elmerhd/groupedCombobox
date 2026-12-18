@@ -1,0 +1,9 @@
+/* Layout, dropdown open state and option styling come from SLDS combobox classes.
+   Group headers are non-option list items; they are styled with SLDS text utilities in the template. */
+
+
+.bg_color-gray {
+    background-color: #f3f3f3;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
