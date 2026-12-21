@@ -198,7 +198,7 @@ The **event detail contains only `value`**. If the parent needs the model label 
 1. **Keyboard accessibility:** There is no keydown handler for Enter, Space, Escape, or arrow-key navigation. Add focus management and keyboard operation before production use.
 2. **ARIA relationships:** The template uses a fixed `id="grouped-listbox"` and `aria-controls="grouped-listbox"`. Review ID references and combobox/listbox semantics, especially if multiple instances are rendered.
 3. **Required field validation:** `required` only shows an asterisk; there is no `checkValidity()`, `reportValidity()`, or error message implementation.
-4. **Empty message:** Replace the hard-coded call-outcome wording with a configurable or generic empty-state message.
+4. **Empty message:** Replace the hard-coded empty-state wording with a configurable or generic empty-state message.
 5. **Optional CSS:** Provide styles for `.bg_color-gray` and consider a maximum dropdown height for long lists.
 6. **Data safety:** Default missing `group.values` to an empty array before calling `.find()` or `.map()`.
 7. **Selection edge cases:** Values should be unique, nonempty strings; the current component doesn't support a selectable empty-string value.
